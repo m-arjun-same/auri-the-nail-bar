@@ -130,14 +130,17 @@ em{font-family:"Playfair Display",serif;font-style:italic;color:var(--red);font-
   .main-nav{display:none}
   .logo{font-size:1.7rem}
   .book-pill{padding:.7rem 1.2rem;font-size:.88rem}
-  .hero{padding-top:5.5rem;display:flex;flex-direction:column;align-items:center}
-  .hero-vertical{font-size:3.9rem;left:.5rem;top:38%}
+  .hero{padding-top:5rem;display:flex;flex-direction:column;align-items:center;min-height:0}
+  .hero-vertical{font-size:3.1rem;left:.3rem;top:33%}
   .hero-dots{display:none}
   .hero-credits{display:none}
-  .hero-giant{font-size:9rem;bottom:-1.5rem}
-  .hero-figure{position:relative;left:auto;top:auto;transform:none;height:46vh;margin-top:1.2rem;aspect-ratio:3/3.6}
+  .hero-giant{font-size:7.2rem;right:-1rem;bottom:-1.1rem}
+  .hero-figure{position:relative;left:auto;top:auto;transform:none;height:42vh;margin-top:1rem;margin-left:2.4rem;aspect-ratio:3/3.6}
+  .hero-figure::before{transform:translate(10px,10px)}
   .hero-side{position:static;width:100%;padding:1.6rem 1.1rem 3.4rem}
   .side-tag{margin-bottom:1.2rem}
+  .side-id{font-size:2.8rem}
+  .hero-thumbs button{width:4rem;height:2.9rem}
   .hero-corner{display:none}
   .choice{min-width:0;flex:1;padding:.95rem 1.1rem}
   .manifesto{grid-template-columns:1fr;gap:2.5rem;padding:5.5rem var(--margin)}
