@@ -26,17 +26,24 @@
   });
 
   var EASE='expo.out';
-  // hero intro — line-mask rise, custom carnilove.out feel via expo
-  gsap.from('.hero-title .line>span',{yPercent:120,duration:1.1,ease:EASE,stagger:.12,delay:.55});
-  gsap.from('.hero-eyebrow,.hero-sub,.hero-pill',{y:34,opacity:0,duration:.86,ease:'power2.out',stagger:.1,delay:.95});
-  gsap.from('.hero-figure',{y:60,opacity:0,duration:1.3,ease:EASE,delay:.4});
+  // hero — SONNY composition entrance: vertical brand slides, figure rises, side info fades
+  gsap.from('.hero-vertical',{xPercent:-30,opacity:0,duration:1.1,ease:EASE,delay:.5});
+  gsap.from('.hero-figure',{y:70,opacity:0,duration:1.3,ease:EASE,delay:.35});
+  gsap.from('.hero-side',{x:44,opacity:0,duration:.86,ease:'power2.out',delay:.9});
+  gsap.from('.hero-credits',{y:26,opacity:0,duration:.86,ease:'power2.out',delay:1.05});
+  gsap.to('.hero-giant',{xPercent:6,ease:'none',scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom top',scrub:true}});
+  gsap.to('.hero-figure',{yPercent:7,ease:'none',scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom top',scrub:true}});
 
-  // hero layered parallax — each layer moves at its own speed on scrub
-  document.querySelectorAll('.hero-layer').forEach(function(l){
-    var s=parseFloat(l.getAttribute('data-speed')||'0.3');
-    gsap.to(l,{yPercent:s*38,ease:'none',scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom top',scrub:true}});
+  // hero thumbs — switch the centre look, like the design's thumbnail selector
+  var heroImg=document.getElementById('heroImg'), heroColour=document.getElementById('heroColour');
+  document.querySelectorAll('.hero-thumbs button').forEach(function(b){
+    b.addEventListener('click',function(){
+      document.querySelectorAll('.hero-thumbs button').forEach(function(x){x.classList.remove('active');});
+      b.classList.add('active');
+      if(heroColour) heroColour.textContent=b.getAttribute('data-colour');
+      if(heroImg){ gsap.fromTo(heroImg,{opacity:.25,scale:1.04},{opacity:1,scale:1,duration:.6,ease:'power2.out'}); heroImg.src=b.getAttribute('data-src'); }
+    });
   });
-  gsap.to('.hero-content',{yPercent:-10,opacity:.25,ease:'none',scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom top',scrub:true}});
 
   // manifesto headings — line-mask reveal per section
   document.querySelectorAll('.manifesto .big-head .line>span, .help-head .line>span').forEach(function(s){

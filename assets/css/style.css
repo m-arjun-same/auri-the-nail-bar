@@ -22,7 +22,7 @@ em{font-family:"Playfair Display",serif;font-style:italic;color:var(--red);font-
 .loader-sub{font-size:.8rem;letter-spacing:.5em;text-transform:uppercase;opacity:.8}
 
 /* header */
-.site-header{position:fixed;top:0;left:0;right:0;z-index:100;height:var(--header-h);display:flex;align-items:center;justify-content:space-between;padding:0 var(--margin);background:var(--teal);color:#fff}
+.site-header{position:fixed;top:0;left:0;right:0;z-index:100;height:var(--header-h);display:flex;align-items:center;justify-content:space-between;padding:0 var(--margin);background:#f4f4f4;color:#111}
 .logo{font-family:"Playfair Display",serif;font-weight:700;font-size:2.1rem;line-height:.9;letter-spacing:.04em;display:flex;flex-direction:column}
 .logo span{font-family:"Inter",sans-serif;font-size:.55rem;font-weight:600;letter-spacing:.42em;margin-top:.3rem}
 .main-nav{display:flex;gap:2.4rem;align-items:center}
@@ -35,30 +35,39 @@ em{font-family:"Playfair Display",serif;font-style:italic;color:var(--red);font-
 .mega-card{width:9.5rem}
 .mega-card img{width:100%;height:7rem;object-fit:cover}
 .mega-card span{display:block;margin-top:.5rem;font-size:.85rem;font-weight:600}
-.book-pill{background:var(--red);color:#fff;padding:.85rem 1.7rem;border-radius:99rem;font-weight:600;font-size:.95rem;transition:background var(--dur-fast),transform var(--dur-fast)}
+.book-pill{background:#F96A1B;color:#fff;padding:.85rem 1.7rem;border-radius:99rem;font-weight:600;font-size:.95rem;transition:background var(--dur-fast),transform var(--dur-fast)}
 .book-pill:hover{background:var(--cocoa-deep);transform:translateY(-2px)}
 
-/* hero — as Buddy's screenshot: teal sky, centred elegant serif, portrait over crimson band */
-.hero{position:relative;min-height:100svh;overflow:hidden;padding-top:calc(var(--header-h) + 1.5rem);display:flex;flex-direction:column;align-items:center;color:#fff;text-align:center}
-.hero-layer{position:absolute;inset:0;pointer-events:none}
-.hero-sky{background:linear-gradient(180deg,#1b93b8 0%,var(--teal) 45%,var(--teal-deep) 100%)}
-.hero-sparks i{position:absolute;width:9px;height:9px;border-radius:50%;background:#fff;opacity:.5;animation:float 7s ease-in-out infinite}
-.hero-sparks i:nth-child(1){left:12%;top:30%}.hero-sparks i:nth-child(2){left:24%;top:18%;width:5px;height:5px;animation-delay:-2s}
-.hero-sparks i:nth-child(3){left:44%;top:34%;width:6px;height:6px;animation-delay:-4s}.hero-sparks i:nth-child(4){left:64%;top:16%;width:5px;height:5px;animation-delay:-1s}
-.hero-sparks i:nth-child(5){left:79%;top:36%;width:7px;height:7px;animation-delay:-3s}.hero-sparks i:nth-child(6){left:90%;top:22%;width:5px;height:5px;animation-delay:-5s}
-@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-22px)}}
-.hero-content{position:relative;z-index:3;padding:0 var(--margin)}
-.hero-eyebrow{font-size:.78rem;font-weight:500;letter-spacing:.52em;text-transform:uppercase;color:#eaf7fb;margin-bottom:1.4rem;text-indent:.52em}
-.hero-title{font-family:"Playfair Display",serif;font-weight:600;font-size:clamp(2.8rem,6.8vw,7.2rem);line-height:1.04;text-transform:uppercase;letter-spacing:.035em}
+/* hero — SONNY layout: light grey ground, faint giant letters, vertical brand, centre figure */
+.hero{position:relative;min-height:100svh;overflow:hidden;padding-top:var(--header-h);background:#f0f0f0;color:#111}
+.hero::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(115deg,transparent 0 34px,rgba(0,0,0,.028) 34px 35px);pointer-events:none}
+.hero-giant{position:absolute;right:-2rem;bottom:-4rem;font-family:"Anton",sans-serif;font-size:clamp(10rem,24vw,24rem);line-height:.8;color:#e2e2e2;letter-spacing:.01em;z-index:0;user-select:none}
+.hero-vertical{position:absolute;left:1.6rem;top:54%;transform:translateY(-50%);writing-mode:vertical-rl;rotate:180deg;font-family:"Anton",sans-serif;font-size:clamp(6rem,15.5vh,11.5rem);line-height:.9;letter-spacing:.01em;color:#0d0d0d;z-index:3;user-select:none}
+.hero-dots{position:absolute;left:.55rem;top:54%;transform:translateY(-50%);display:flex;flex-direction:column;gap:clamp(2.2rem,7.5vh,4.6rem);z-index:3}
+.hero-dots i{width:15px;height:15px;border:3px solid #F96A1B;border-radius:3px;background:rgba(249,106,27,.28)}
+.hero-dots i.on{background:#F96A1B}
+.hero-credits{position:absolute;left:11.5rem;bottom:19%;z-index:3;font-size:.74rem;line-height:1.65;color:#333}
+.credits-label{font-weight:700;letter-spacing:.18em;text-transform:uppercase;font-size:.68rem;margin-bottom:.4rem}
+.hero-socials{margin-top:2.6rem;font-weight:600;font-size:.72rem;letter-spacing:.14em;color:#111}
+.hero-figure{position:absolute;left:50%;top:calc(var(--header-h) + 2.5vh);transform:translateX(-50%);z-index:2;height:min(76vh,780px);aspect-ratio:3/4.1}
+.hero-figure img{width:100%;height:100%;object-fit:cover;object-position:top;box-shadow:0 40px 80px rgba(0,0,0,.28)}
+.hero-side{position:absolute;right:var(--margin);top:31%;width:19.5rem;z-index:3;color:#111}
+.side-tag{font-size:.78rem;letter-spacing:.22em;text-transform:uppercase;color:#666;margin-bottom:2.2rem;line-height:1.7}
+.side-row{font-size:.86rem;color:#555;margin-bottom:.55rem}
+.side-row strong{color:#111;font-weight:600;margin-left:.4rem}
+.side-id{font-size:1.35rem;font-weight:700;margin:1.1rem 0 1.3rem}
+.side-actions{display:flex;gap:0}
+.btn-orange{flex:1;background:#F96A1B;color:#fff;text-align:center;padding:.95rem 0;font-weight:600;font-size:.95rem;transition:background var(--dur-fast),transform var(--dur-fast)}
+.btn-orange:hover{background:#e05a0e;transform:translateY(-2px)}
+.btn-grey{flex:1;background:#dedede;color:#111;text-align:center;padding:.95rem 0;font-weight:500;font-size:.95rem;transition:background var(--dur-fast)}
+.btn-grey:hover{background:#cfcfcf}
+.hero-thumbs{display:flex;gap:.55rem;margin-top:1.3rem}
+.hero-thumbs button{width:4.4rem;height:3.1rem;padding:0;border:2px solid transparent;background:#ddd;cursor:pointer;overflow:hidden}
+.hero-thumbs button.active{border-color:#F96A1B}
+.hero-thumbs img{width:100%;height:100%;object-fit:cover}
+.hero-corner{position:absolute;right:var(--margin);bottom:1.6rem;z-index:3;font-size:.8rem;font-weight:500;color:#333}
 .line{display:block;overflow:hidden}
 .line>span{display:inline-block;will-change:transform}
-.hero-title em{font-size:.96em;color:#fff}
-.hero-sub{margin-top:1.5rem;font-size:.82rem;font-weight:500;letter-spacing:.42em;text-transform:uppercase;color:#eaf7fb;text-indent:.42em}
-.hero-figure{position:relative;z-index:2;margin-top:2.6rem;width:min(400px,72vw)}
-.hero-figure img{width:100%;height:min(46vh,470px);object-fit:cover;object-position:top;box-shadow:0 34px 70px rgba(13,80,105,.45)}
-.hero-band{position:relative;z-index:1;width:100%;background:var(--red);margin-top:-7.5rem;padding:9.5rem var(--margin) 3.2rem;display:flex;justify-content:center}
-.hero-pill{display:inline-flex;align-items:center;gap:.7rem;border:1.5px solid #fff;color:#fff;border-radius:99rem;padding:1rem 2.6rem;font-size:.95rem;font-weight:500;letter-spacing:.06em;background:rgba(255,255,255,.06);transition:background var(--dur-fast),transform var(--dur-fast)}
-.hero-pill:hover{background:rgba(255,255,255,.18);transform:translateY(-2px)}
 
 /* manifesto 1 — warm cream, cocoa ink */
 .manifesto{display:grid;grid-template-columns:1fr 1fr;gap:4rem;padding:9rem max(var(--margin),calc((100vw - 110rem)/2 + var(--margin)));align-items:center;background:var(--cream);color:var(--cocoa-deep)}
@@ -120,9 +129,15 @@ em{font-family:"Playfair Display",serif;font-style:italic;color:var(--red);font-
   .main-nav{display:none}
   .logo{font-size:1.7rem}
   .book-pill{padding:.7rem 1.2rem;font-size:.88rem}
-  .hero{padding-top:5.5rem}
-  .hero-figure{margin-top:1.8rem}.hero-figure img{height:40vh}.hero-band{margin-top:-5rem;padding:7rem var(--margin) 2.6rem}
-  .hero-title{font-size:clamp(2.3rem,11vw,4rem)}
+  .hero{padding-top:5.5rem;display:flex;flex-direction:column;align-items:center}
+  .hero-vertical{font-size:3.9rem;left:.5rem;top:38%}
+  .hero-dots{display:none}
+  .hero-credits{display:none}
+  .hero-giant{font-size:9rem;bottom:-1.5rem}
+  .hero-figure{position:relative;left:auto;top:auto;transform:none;height:46vh;margin-top:1.2rem;aspect-ratio:3/3.6}
+  .hero-side{position:static;width:100%;padding:1.6rem 1.1rem 3.4rem}
+  .side-tag{margin-bottom:1.2rem}
+  .hero-corner{display:none}
   .choice{min-width:0;flex:1;padding:.95rem 1.1rem}
   .manifesto{grid-template-columns:1fr;gap:2.5rem;padding:5.5rem var(--margin)}
   .manifesto.reverse .manifesto-text{order:0}

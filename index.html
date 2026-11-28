@@ -7,7 +7,7 @@
 <meta name="description" content="AURI The Nail Bar — a new nail experience in Kothapet, Hyderabad. A lil shiny. A lot of you. Bookings: 95155 72978.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/css/style.css">
 </head>
 <body>
@@ -33,23 +33,34 @@
 </header>
 
 <main>
-  <!-- HERO — composed exactly as Buddy's screenshot: teal sky, centred serif title,
-       portrait over a crimson foreground band, pill button on the band -->
+  <!-- HERO — SONNY layout (Buddy's image): light grey ground, giant faint letters,
+       vertical AURI, centre figure, product-style info + thumbs on the right -->
   <section class="hero">
-    <div class="hero-layer hero-sky" data-speed="0.12"></div>
-    <div class="hero-layer hero-sparks" data-speed="0.55" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
-    <div class="hero-content">
-      <p class="hero-eyebrow">Kothapet · Hyderabad</p>
-      <h1 class="hero-title">
-        <span class="line"><span>A lil shiny.</span></span>
-        <span class="line"><span>A lot of <em>you.</em></span></span>
-      </h1>
-      <p class="hero-sub">A new nail experience in Hyderabad</p>
+    <div class="hero-giant" aria-hidden="true">NAIL</div>
+    <div class="hero-dots" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i></div>
+    <div class="hero-vertical" aria-hidden="true">AURI</div>
+    <div class="hero-credits">
+      <p class="credits-label">Credits</p>
+      <p>Artwork: AURI The Nail Bar<br>A lil shiny — the week's<br>shine report from Kothapet.</p>
+      <p class="hero-socials">IG&nbsp;&nbsp;&nbsp;WA&nbsp;&nbsp;&nbsp;PH</p>
     </div>
-    <div class="hero-figure" data-speed="0.35"><img src="assets/img/nail-3997384.jpg" alt="Fresh glossy manicure at AURI"></div>
-    <div class="hero-band">
-      <a class="hero-pill" href="https://wa.me/919515572978" target="_blank" rel="noopener">Book your visit <span>→</span></a>
+    <figure class="hero-figure"><img id="heroImg" src="assets/img/nail-3997384.jpg" alt="Fresh glossy manicure at AURI"></figure>
+    <div class="hero-side">
+      <p class="side-tag">The Nail Bar — a lil shiny, a lot of you</p>
+      <p class="side-row"><span>Colour:</span><strong id="heroColour">Crimson Red</strong></p>
+      <p class="side-row"><span>Studio:</span><strong>Kothapet, Hyderabad</strong></p>
+      <p class="side-id">ID: AURI-001</p>
+      <div class="side-actions">
+        <a class="btn-orange" href="https://wa.me/919515572978" target="_blank" rel="noopener">Book</a>
+        <a class="btn-grey" href="#stories">The Story</a>
+      </div>
+      <div class="hero-thumbs">
+        <button type="button" class="active" data-src="assets/img/nail-3997384.jpg" data-colour="Crimson Red"><img src="assets/img/nail-3997384.jpg" alt="Crimson Red look"></button>
+        <button type="button" data-src="assets/img/nail-3997386.jpg" data-colour="Glossy Red"><img src="assets/img/nail-3997386.jpg" alt="Glossy Red look"></button>
+        <button type="button" data-src="assets/img/nail-16041438.jpg" data-colour="Salon Fresh"><img src="assets/img/nail-16041438.jpg" alt="Salon Fresh look"></button>
+      </div>
     </div>
+    <p class="hero-corner">Hyderabad</p>
   </section>
 
   <!-- MANIFESTO 1 -->
