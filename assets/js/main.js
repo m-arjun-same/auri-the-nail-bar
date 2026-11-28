@@ -28,8 +28,8 @@
   var EASE='expo.out';
   // hero intro — line-mask rise, custom carnilove.out feel via expo
   gsap.from('.hero-title .line>span',{yPercent:120,duration:1.1,ease:EASE,stagger:.12,delay:.55});
-  gsap.from('.hero-eyebrow,.hero-intro,.hero-choices',{y:34,opacity:0,duration:.86,ease:'power2.out',stagger:.1,delay:.95});
-  gsap.from('.hero-mid img',{yPercent:14,opacity:0,duration:1.3,ease:EASE,delay:.4});
+  gsap.from('.hero-eyebrow,.hero-sub,.hero-pill',{y:34,opacity:0,duration:.86,ease:'power2.out',stagger:.1,delay:.95});
+  gsap.from('.hero-figure',{y:60,opacity:0,duration:1.3,ease:EASE,delay:.4});
 
   // hero layered parallax — each layer moves at its own speed on scrub
   document.querySelectorAll('.hero-layer').forEach(function(l){
